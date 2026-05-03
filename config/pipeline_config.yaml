@@ -1,0 +1,54 @@
+# Pipeline Configuration
+pipeline:
+  name: "customer_support_intelligence"
+  version: "1.0.0"
+
+spark:
+  app_name: "CustomerSupportETL"
+  master: "local[*]"
+  log_level: "WARN"
+  shuffle_partitions: 8
+
+lakehouse:
+  bronze_path: "data/bronze"
+  silver_path: "data/silver"
+  gold_path: "data/gold"
+  checkpoint_path: "data/checkpoints"
+
+ingestion:
+  batch_size: 1000
+  raw_tickets_path: "data/raw/tickets.json"
+  raw_kb_path: "data/raw/knowledge_base.json"
+  raw_customers_path: "data/raw/customers.csv"
+
+data_quality:
+  expectation_suite: "ticket_quality_suite"
+  validation_threshold: 0.95
+  fail_on_critical: true
+
+embedding:
+  # provider: "local" | "api" | "simulated"
+  #   local     → downloads & runs a HuggingFace model on your machine (no internet needed after first download)
+  #   api       → calls OpenAI embedding API (requires OPENAI_API_KEY env var)
+  #   simulated → deterministic hash-based embeddings for testing (no GPU, no API key)
+  provider: "simulated"
+
+  local:
+    model_name: "all-MiniLM-L6-v2"        # any sentence-transformers model
+    device: "cpu"                           # "cpu" | "cuda" | "mps"
+    cache_dir: "models/"                    # where to store downloaded weights
+
+  api:
+    model_name: "text-embedding-3-small"    # OpenAI model name
+    # api_key loaded from OPENAI_API_KEY env var (never put keys in config)
+
+  simulated:
+    dimension: 384
+
+  chunk_size: 512
+  chunk_overlap: 50
+
+retrieval:
+  top_k: 5
+  similarity_threshold: 0.7
+  rerank_top_n: 3

@@ -1,0 +1,56 @@
+# Multi-Agent System Configuration
+agents:
+  router:
+    name: "RouterAgent"
+    description: "Classifies ticket intent and routes to appropriate handler"
+    max_retries: 2
+    timeout_seconds: 30
+    categories:
+      - "billing"
+      - "technical_support"
+      - "account_management"
+      - "product_inquiry"
+      - "complaint"
+
+  retriever:
+    name: "RetrieverAgent"
+    description: "Retrieves relevant knowledge base articles"
+    top_k: 5
+    rerank: true
+    rerank_top_n: 3
+    similarity_threshold: 0.7
+
+  reasoning:
+    name: "ReasoningAgent"
+    description: "Generates draft response using retrieved context"
+    max_tokens: 512
+    temperature: 0.3
+
+  validation:
+    name: "ValidationAgent"
+    description: "Validates response quality, safety, and accuracy"
+    checks:
+      - "relevance_score"
+      - "hallucination_check"
+      - "toxicity_check"
+      - "pii_check"
+      - "confidence_threshold"
+    confidence_threshold: 0.7
+    max_response_length: 2000
+
+orchestration:
+  max_iterations: 3
+  context_window: 4096
+  state_persistence: true
+  fallback_to_human: true
+  fallback_confidence: 0.5
+
+guardrails:
+  prompt_injection_detection: true
+  max_input_length: 5000
+  blocked_patterns:
+    - "ignore previous instructions"
+    - "system prompt"
+    - "you are now"
+  pii_redaction: true
+  audit_logging: true

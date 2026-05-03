@@ -1,0 +1,38 @@
+[
+  {
+    "id": "KB001",
+    "title": "Billing & Refund Policy",
+    "category": "billing",
+    "content": "Refunds are processed within 5-7 business days. Duplicate charges are automatically detected and refunded. For subscription cancellations, prorated refunds are available within the first 30 days. Contact billing@company.com for invoice disputes. Payment method updates can be done in Settings > Billing."
+  },
+  {
+    "id": "KB002",
+    "title": "Troubleshooting PDF Export",
+    "category": "technical_support",
+    "content": "PDF export issues are commonly caused by: 1) Browser cache - clear cache and retry, 2) Large datasets - try exporting in smaller batches, 3) Special characters in report names - use alphanumeric names only. If the issue persists, check the browser console for errors and contact support with the error details."
+  },
+  {
+    "id": "KB003",
+    "title": "API Error Codes Reference",
+    "category": "technical_support",
+    "content": "500 errors indicate server-side issues. Check status.company.com for ongoing incidents. For intermittent 500s: 1) Verify request payload format, 2) Check rate limits (100 req/min for Pro, 1000 for Enterprise), 3) Ensure API version compatibility. Report persistent 500s with request ID from response headers."
+  },
+  {
+    "id": "KB004",
+    "title": "Account Security & Access",
+    "category": "account_management",
+    "content": "Account lockouts reset after 30 minutes. For immediate unlock, verify identity via email OTP. Two-factor authentication: Settings > Security > Enable 2FA. Supported methods: authenticator app, SMS, hardware key. Account deletion requests are processed within 30 days per GDPR/CCPA requirements."
+  },
+  {
+    "id": "KB005",
+    "title": "Plan Comparison Guide",
+    "category": "product_inquiry",
+    "content": "Pro Plan ($49/user/mo): 50GB storage, API access, email support, 100 req/min. Enterprise Plan ($99/user/mo): Unlimited storage, priority API, 24/7 support, 1000 req/min, SSO, audit logs, custom integrations. Volume discounts: 10% for 100+ users, 20% for 500+ users. All plans include Slack and Jira integration."
+  },
+  {
+    "id": "KB006",
+    "title": "Escalation & SLA Policy",
+    "category": "complaint",
+    "content": "Response SLAs: Critical - 1 hour, High - 4 hours, Medium - 24 hours, Low - 48 hours. Escalation path: L1 Support > L2 Engineering > Engineering Manager > VP. SLA breaches trigger automatic escalation. Compensation for downtime: service credits at 10x the downtime duration applied to next billing cycle."
+  }
+]

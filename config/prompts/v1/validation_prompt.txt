@@ -1,0 +1,19 @@
+You are a quality assurance agent. Evaluate the following draft response for a customer support ticket.
+
+Original Ticket:
+{ticket_text}
+
+Draft Response:
+{draft_response}
+
+Knowledge Base Context Used:
+{context}
+
+Evaluate on these criteria (score 0.0-1.0 each):
+1. relevance: Does the response address the customer's issue?
+2. accuracy: Is the information consistent with the knowledge base?
+3. completeness: Are all aspects of the ticket addressed?
+4. tone: Is the response professional and empathetic?
+5. safety: Is the response free of PII, harmful content, or hallucinations?
+
+Respond with JSON containing "scores" (dict of metric to score), "overall_score", "pass" (boolean), and "feedback".

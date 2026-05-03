@@ -1,0 +1,18 @@
+{
+  "run_id": "test-002",
+  "status": "success",
+  "duration_seconds": 0.0,
+  "start_time": "2026-04-26T09:06:10.675174",
+  "end_time": "2026-04-26T09:06:10.675174",
+  "steps": [
+    {
+      "step": "ingest",
+      "duration_ms": 50.0,
+      "timestamp": "2026-04-26T09:06:10.675173",
+      "metadata": {}
+    }
+  ],
+  "errors": [],
+  "metrics": {},
+  "total_cost": 0.0
+}

@@ -1,0 +1,70 @@
+name: AI Platform CI/CD
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run unit tests
+        run: |
+          python -m pytest tests/ -v --tb=short \
+            --ignore=tests/test_spark_ingestion.py \
+            --junitxml=reports/test-results.xml
+
+      - name: Run import checks
+        run: |
+          python -c "
+          from src.agents.orchestrator import AgentOrchestrator
+          from src.data_quality.expectations import TicketExpectationSuite
+          from src.rag.vector_store import ChromaVectorStore
+          from src.security.guardrails import GuardrailsEngine
+          from src.llmops.prompt_manager import PromptManager
+          print('All imports OK')
+          "
+
+      - name: Run data simulation smoke test
+        run: |
+          python -c "
+          from src.data_engineering.simulate_data import generate_all_data
+          generate_all_data(n_tickets=10, n_customers=5, output_dir='data/ci_test')
+          print('Smoke test passed')
+          "
+
+      - name: Upload test results
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-results-${{ matrix.python-version }}
+          path: reports/
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install ruff
+      - name: Lint check
+        run: ruff check src/ tests/ --output-format=github
